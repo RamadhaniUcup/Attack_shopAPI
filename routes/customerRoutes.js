@@ -1,0 +1,17 @@
+import express from "express";
+// Perhatikan: Nama fungsi harus lengkap di dalam { }
+import { 
+  getCustomers, 
+  createCustomer, 
+  updateCustomer, 
+  deleteCustomer 
+} from "../controllers/customerController.js";
+
+const router = express.Router();
+
+router.get("/", getCustomers);
+router.post("/", createCustomer);
+router.put("/:id", updateCustomer);
+router.delete("/:id", deleteCustomer);
+
+export default router;
